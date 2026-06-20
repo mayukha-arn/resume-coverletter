@@ -1,5 +1,7 @@
 ╔════════════════════════════════════════════════════════════════════════════╗
 ║                  AUTO-APPLY ATS OPTIMIZER - QUICKSTART                      ║
+║                                                                              ║
+║              Now with FREE multi-provider LLM support!                      ║
 ╚════════════════════════════════════════════════════════════════════════════╝
 
 ⚡ GET RUNNING IN 3 STEPS:
@@ -10,8 +12,19 @@
 2. CREATE .env.local FILE
    $ cp .env.local.example .env.local
 
-   Then add your API key:
-   NEXT_PUBLIC_ANTHROPIC_API_KEY=sk-ant-... (from https://console.anthropic.com)
+   Then add ONE provider (all FREE):
+
+   GROQ (RECOMMENDED - Fastest):
+   NEXT_PUBLIC_LLM_PROVIDER=groq
+   NEXT_PUBLIC_GROQ_API_KEY=gsk_... (from https://console.groq.com)
+
+   OR GEMINI:
+   NEXT_PUBLIC_LLM_PROVIDER=gemini
+   NEXT_PUBLIC_GEMINI_API_KEY=AIzaSy_... (from https://makersuite.google.com)
+
+   OR HUGGING FACE:
+   NEXT_PUBLIC_LLM_PROVIDER=huggingface
+   NEXT_PUBLIC_HF_API_KEY=hf_... (from https://huggingface.co)
 
 3. START DEV SERVER
    $ npm run dev
