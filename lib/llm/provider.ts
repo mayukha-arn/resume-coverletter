@@ -1,0 +1,58 @@
+import { LLMProvider, LLMProvider_Interface } from './types';
+import { GroqProvider } from './groq';
+import { HuggingFaceProvider } from './huggingface';
+import { GeminiProvider } from './gemini';
+
+let cachedProvider: LLMProvider_Interface | null = null;
+let cachedProviderName: LLMProvider | null = null;
+
+export function getLLMProvider(): LLMProvider_Interface {
+  const providerName = (process.env.NEXT_PUBLIC_LLM_PROVIDER || 'groq') as LLMProvider;
+
+  // Return cached provider if it's the same
+  if (cachedProvider && cachedProviderName === providerName) {
+    return cachedProvider;
+  }
+
+  let provider: LLMProvider_Interface;
+
+  switch (providerName) {
+    case 'groq':
+      provider = new GroqProvider(
+        process.env.NEXT_PUBLIC_GROQ_API_KEY || ''
+      );
+      break;
+
+    case 'huggingface':
+      provider = new HuggingFaceProvider(
+        process.env.NEXT_PUBLIC_HF_API_KEY || ''
+      );
+      break;
+
+    case 'gemini':
+      provider = new GeminiProvider(
+        process.env.NEXT_PUBLIC_GEMINI_API_KEY || ''
+      );
+      break;
+
+    default:
+      throw new Error(`Unknown LLM provider: ${providerName}`);
+  }
+
+  cachedProvider = provider;
+  cachedProviderName = providerName;
+
+  return provider;
+}
+
+export function getAvailableProviders(): Array<{ name: string; value: LLMProvider }> {
+  return [
+    { name: 'Groq (Recommended - Fastest)', value: 'groq' },
+    { name: 'Google Gemini', value: 'gemini' },
+    { name: 'Hugging Face', value: 'huggingface' },
+  ];
+}
+
+export function getCurrentProvider(): LLMProvider {
+  return (process.env.NEXT_PUBLIC_LLM_PROVIDER || 'groq') as LLMProvider;
+}

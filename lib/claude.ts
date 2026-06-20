@@ -1,18 +1,10 @@
-import Anthropic from '@anthropic-ai/sdk';
 import { UserContext, ATSAnalysis } from './types';
-
-const client = new Anthropic({
-  apiKey: process.env.NEXT_PUBLIC_ANTHROPIC_API_KEY,
-});
+import { getLLMProvider } from './llm/provider';
 
 export async function analyzeJobDescription(jd: string): Promise<ATSAnalysis> {
-  const message = await client.messages.create({
-    model: 'claude-opus-4-1',
-    max_tokens: 1024,
-    messages: [
-      {
-        role: 'user',
-        content: `Analyze this job description and extract key information in JSON format:
+  const provider = getLLMProvider();
+
+  const prompt = `Analyze this job description and extract key information in JSON format:
 
 Job Description:
 ${jd}
@@ -23,14 +15,10 @@ Return a JSON object with:
 - experience_level: junior/mid/senior based on requirements
 - key_requirements: array of 3-5 most critical requirements
 
-Return ONLY valid JSON, no markdown or extra text.`,
-      },
-    ],
-  });
+Return ONLY valid JSON, no markdown or extra text.`;
 
-  const responseText =
-    message.content[0].type === 'text' ? message.content[0].text : '{}';
-  return JSON.parse(responseText);
+  const result = await provider.generateJSON(prompt);
+  return result as ATSAnalysis;
 }
 
 export async function generateLaTeXResume(
@@ -39,6 +27,8 @@ export async function generateLaTeXResume(
   atsAnalysis: ATSAnalysis,
   additionalContext: string,
 ): Promise<string> {
+  const provider = getLLMProvider();
+
   const prompt = `You are an expert resume writer specializing in ATS optimization. Generate a professional resume in LaTeX format.
 
 User Profile:
@@ -108,18 +98,7 @@ Generate a professional, ATS-optimized resume in LaTeX format.
 - Use standard packages (geometry, hyperref, fontawesome5, xcolor, array, multirow)
 `;
 
-  const message = await client.messages.create({
-    model: 'claude-opus-4-1',
-    max_tokens: 3000,
-    messages: [
-      {
-        role: 'user',
-        content: prompt,
-      },
-    ],
-  });
-
-  return message.content[0].type === 'text' ? message.content[0].text : '';
+  return provider.generateText(prompt, { max_tokens: 3000 });
 }
 
 export async function generateCoverLetter(
@@ -128,6 +107,8 @@ export async function generateCoverLetter(
   atsAnalysis: ATSAnalysis,
   additionalContext: string,
 ): Promise<{ html: string; text: string }> {
+  const provider = getLLMProvider();
+
   const prompt = `You are an expert cover letter writer. Generate a compelling, professional cover letter.
 
 User Profile:
@@ -169,18 +150,6 @@ Return a JSON object with:
 
 Return ONLY valid JSON.`;
 
-  const message = await client.messages.create({
-    model: 'claude-opus-4-1',
-    max_tokens: 2000,
-    messages: [
-      {
-        role: 'user',
-        content: prompt,
-      },
-    ],
-  });
-
-  const responseText =
-    message.content[0].type === 'text' ? message.content[0].text : '{"text":"","html":""}';
-  return JSON.parse(responseText);
+  const result = await provider.generateJSON(prompt, { max_tokens: 2000 });
+  return result as { html: string; text: string };
 }

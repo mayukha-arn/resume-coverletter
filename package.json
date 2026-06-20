@@ -20,8 +20,6 @@
     "autoprefixer": "^10.4.19",
     "postcss": "^8.4.38",
     "zustand": "^4.5.0",
-    "@anthropic-ai/sdk": "^0.24.1",
-    "axios": "^1.7.2",
     "react-syntax-highlighter": "^15.5.0",
     "@types/react-syntax-highlighter": "^15.5.11"
   },

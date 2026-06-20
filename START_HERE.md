@@ -16,15 +16,39 @@ npm install
 cp .env.local.example .env.local
 ```
 
-### 1.3 Get Your API Key
-1. Go to https://console.anthropic.com
-2. Sign up or login
-3. Create an API key
-4. Copy the key (starts with `sk-ant-`)
-5. Paste it in `.env.local`:
+### 1.3 Choose an LLM Provider & Get API Key
+
+You have **3 free options** - pick one:
+
+**🚀 Groq (RECOMMENDED - Fastest)**
+1. Go to https://console.groq.com
+2. Sign up (free)
+3. Create API key
+4. Paste in `.env.local`:
 ```
-NEXT_PUBLIC_ANTHROPIC_API_KEY=sk-ant-YOUR_KEY_HERE
+NEXT_PUBLIC_LLM_PROVIDER=groq
+NEXT_PUBLIC_GROQ_API_KEY=gsk_YOUR_KEY_HERE
 ```
+
+**OR 🌐 Google Gemini**
+1. Go to https://makersuite.google.com/app/apikey
+2. Create API key
+3. Paste in `.env.local`:
+```
+NEXT_PUBLIC_LLM_PROVIDER=gemini
+NEXT_PUBLIC_GEMINI_API_KEY=AIzaSy_YOUR_KEY_HERE
+```
+
+**OR 🤗 Hugging Face**
+1. Go to https://huggingface.co
+2. Create account, get API token
+3. Paste in `.env.local`:
+```
+NEXT_PUBLIC_LLM_PROVIDER=huggingface
+NEXT_PUBLIC_HF_API_KEY=hf_YOUR_KEY_HERE
+```
+
+**See `LLM_PROVIDERS.md` for detailed comparison.**
 
 ### 1.4 Start the App
 ```bash
