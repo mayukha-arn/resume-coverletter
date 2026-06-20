@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-dark-bg text-text-primary font-sans;
+  background: linear-gradient(135deg, #0a0e27 0%, #16213e 100%);
+}
+
+/* Smooth transitions */
+button, input, textarea, select {
+  transition: all 0.2s ease;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-dark-secondary;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-accent-cyan rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-accent-blue;
+}
+
+/* Focus states */
+input:focus,
+textarea:focus,
+button:focus {
+  outline: none;
+}
+
+/* Utility classes */
+.btn-primary {
+  @apply px-4 py-2 bg-accent-cyan text-dark-bg font-semibold rounded-lg hover:bg-accent-blue transition-all duration-200 cursor-pointer;
+}
+
+.btn-primary:disabled {
+  @apply opacity-50 cursor-not-allowed;
+}
+
+.btn-secondary {
+  @apply px-4 py-2 bg-dark-secondary text-accent-cyan border border-accent-cyan rounded-lg hover:bg-accent-cyan hover:text-dark-bg transition-all duration-200 cursor-pointer;
+}
+
+.input-primary {
+  @apply w-full px-4 py-3 bg-dark-tertiary text-text-primary border border-dark-secondary rounded-lg focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan;
+}
+
+.textarea-primary {
+  @apply w-full px-4 py-3 bg-dark-tertiary text-text-primary border border-dark-secondary rounded-lg focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan font-mono text-sm resize-none;
+}
+
+.card-primary {
+  @apply bg-dark-secondary border border-dark-tertiary rounded-lg p-6 shadow-lg;
+}
+
+.divider {
+  @apply border-t border-dark-tertiary my-6;
+}
+
+.glowing-text {
+  text-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+}
+
+.neon-border {
+  box-shadow: inset 0 0 10px rgba(0, 217, 255, 0.3), 0 0 20px rgba(0, 99, 255, 0.3);
+}

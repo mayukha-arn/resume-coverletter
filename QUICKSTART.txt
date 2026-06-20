@@ -1,0 +1,144 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                  AUTO-APPLY ATS OPTIMIZER - QUICKSTART                      ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+⚡ GET RUNNING IN 3 STEPS:
+
+1. INSTALL DEPENDENCIES
+   $ npm install
+
+2. CREATE .env.local FILE
+   $ cp .env.local.example .env.local
+
+   Then add your API key:
+   NEXT_PUBLIC_ANTHROPIC_API_KEY=sk-ant-... (from https://console.anthropic.com)
+
+3. START DEV SERVER
+   $ npm run dev
+
+   Open: http://localhost:3000
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📋 FIRST TEST:
+
+1. Go to any job posting (LinkedIn, Lever, etc.)
+2. Copy the entire job description
+3. Paste into "Job Description" textarea
+4. Click "✨ Generate Application"
+5. Review LaTeX resume + download PDF
+6. Edit cover letter text + download
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔑 API KEYS NEEDED:
+
+Anthropic Claude:
+  • Website: https://console.anthropic.com
+  • Sign up → Create API Key
+  • Cost: ~$0.01-0.05 per generation (very affordable)
+  • Model: claude-opus-4-1 (most capable)
+
+QuickLaTeX (optional for PDF):
+  • Website: https://quicklatex.com/api
+  • Alternative: Download LaTeX code and compile locally with `pdflatex`
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📚 DOCUMENTATION:
+
+README.md                 ← Full feature documentation
+SETUP.md                  ← Detailed setup guide
+CLAUDE.md                 ← Architecture & development guide
+VERCEL_DEPLOYMENT.md      ← Deploy to production
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🛠️ CUSTOMIZE YOUR DATA:
+
+Edit: lib/user-context.ts
+
+  • personalInfo: name, email, phone, location, links
+  • summary: professional summary
+  • skills: categories with skill lists
+  • experience: work history with achievements
+  • education: degrees and credentials
+  • projects: portfolio projects
+  • achievements: awards and recognition
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎨 CUSTOMIZE UI:
+
+Edit: tailwind.config.ts
+
+  dark-bg: '#0a0e27'        (main background)
+  dark-secondary: '#16213e' (cards background)
+  accent-cyan: '#00d9ff'    (buttons, highlights)
+  accent-blue: '#0099ff'    (hover states)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🚀 DEPLOY TO PRODUCTION:
+
+Option A: Vercel Dashboard
+  1. Push to GitHub: git push origin main
+  2. Go to vercel.com/new
+  3. Import GitHub repo
+  4. Add environment variables
+  5. Click Deploy ✨
+
+Option B: Vercel CLI
+  1. npm install -g vercel
+  2. vercel login
+  3. vercel --prod
+
+See VERCEL_DEPLOYMENT.md for detailed steps.
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🐛 TROUBLESHOOTING:
+
+"API Key invalid"
+  → Check key starts with "sk-ant-"
+  → Verify at https://console.anthropic.com
+
+PDF generation fails
+  → Download LaTeX code instead
+  → Compile locally: pdflatex resume.tex
+
+Styles not showing
+  → rm -rf .next
+  → npm run dev
+
+═══════════════════════════════════════════════════════════════════════════════
+
+💡 PRO TIPS:
+
+• More detailed job descriptions = better outputs
+• Always review generated content before sending
+• Edit cover letters before downloading
+• Save PDF for records
+• Test with multiple job descriptions
+• Share generated content with mentors for feedback
+
+═══════════════════════════════════════════════════════════════════════════════
+
+❓ NEED HELP?
+
+1. Check documentation:
+   • README.md - Features & usage
+   • SETUP.md - Setup issues
+   • CLAUDE.md - Architecture questions
+   • VERCEL_DEPLOYMENT.md - Deployment issues
+
+2. Check error logs:
+   • Run: npm run dev
+   • Check browser console (F12)
+   • Check terminal output
+
+3. Contact: ma2784@njit.edu
+
+═══════════════════════════════════════════════════════════════════════════════
+
+Next: Read SETUP.md for detailed instructions →
