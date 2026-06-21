@@ -18,9 +18,19 @@ cp .env.local.example .env.local
 
 ### 1.3 Choose an LLM Provider & Get API Key
 
-You have **3 free options** - pick one:
+You have **4 options** - pick one:
 
-**🚀 Groq (RECOMMENDED - Fastest)**
+**🤖 Anthropic Claude (Most Capable)**
+1. Go to https://console.anthropic.com
+2. Sign up and create API key
+3. Paste in `.env.local`:
+```
+NEXT_PUBLIC_LLM_PROVIDER=claude
+NEXT_PUBLIC_ANTHROPIC_API_KEY=sk-ant-YOUR_KEY_HERE
+```
+**Why:** Most capable, best quality (requires payment)
+
+**OR 🚀 Groq (RECOMMENDED for Free - Fastest)**
 1. Go to https://console.groq.com
 2. Sign up (free)
 3. Create API key

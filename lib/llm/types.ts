@@ -1,4 +1,4 @@
-export type LLMProvider = 'groq' | 'huggingface' | 'gemini';
+export type LLMProvider = 'claude' | 'groq' | 'huggingface' | 'gemini';
 
 export interface LLMMessage {
   role: 'user' | 'assistant';

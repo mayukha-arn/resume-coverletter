@@ -2,6 +2,7 @@ import { LLMProvider, LLMProvider_Interface } from './types';
 import { GroqProvider } from './groq';
 import { HuggingFaceProvider } from './huggingface';
 import { GeminiProvider } from './gemini';
+import { ClaudeProvider } from './claude';
 
 let cachedProvider: LLMProvider_Interface | null = null;
 let cachedProviderName: LLMProvider | null = null;
@@ -17,6 +18,12 @@ export function getLLMProvider(): LLMProvider_Interface {
   let provider: LLMProvider_Interface;
 
   switch (providerName) {
+    case 'claude':
+      provider = new ClaudeProvider(
+        process.env.NEXT_PUBLIC_ANTHROPIC_API_KEY || ''
+      );
+      break;
+
     case 'groq':
       provider = new GroqProvider(
         process.env.NEXT_PUBLIC_GROQ_API_KEY || ''
@@ -47,9 +54,10 @@ export function getLLMProvider(): LLMProvider_Interface {
 
 export function getAvailableProviders(): Array<{ name: string; value: LLMProvider }> {
   return [
-    { name: 'Groq (Recommended - Fastest)', value: 'groq' },
-    { name: 'Google Gemini', value: 'gemini' },
-    { name: 'Hugging Face', value: 'huggingface' },
+    { name: 'Anthropic Claude (Most Capable)', value: 'claude' },
+    { name: 'Groq (Fastest - Free)', value: 'groq' },
+    { name: 'Google Gemini (Free)', value: 'gemini' },
+    { name: 'Hugging Face (Flexible - Free)', value: 'huggingface' },
   ];
 }
 

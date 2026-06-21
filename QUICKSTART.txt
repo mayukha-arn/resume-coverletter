@@ -12,17 +12,21 @@
 2. CREATE .env.local FILE
    $ cp .env.local.example .env.local
 
-   Then add ONE provider (all FREE):
+   Then add ONE provider (choose one):
 
-   GROQ (RECOMMENDED - Fastest):
+   CLAUDE (Most Capable):
+   NEXT_PUBLIC_LLM_PROVIDER=claude
+   NEXT_PUBLIC_ANTHROPIC_API_KEY=sk-ant-... (from https://console.anthropic.com)
+
+   OR GROQ (FREE - Fastest):
    NEXT_PUBLIC_LLM_PROVIDER=groq
    NEXT_PUBLIC_GROQ_API_KEY=gsk_... (from https://console.groq.com)
 
-   OR GEMINI:
+   OR GEMINI (FREE):
    NEXT_PUBLIC_LLM_PROVIDER=gemini
    NEXT_PUBLIC_GEMINI_API_KEY=AIzaSy_... (from https://makersuite.google.com)
 
-   OR HUGGING FACE:
+   OR HUGGING FACE (FREE):
    NEXT_PUBLIC_LLM_PROVIDER=huggingface
    NEXT_PUBLIC_HF_API_KEY=hf_... (from https://huggingface.co)
 

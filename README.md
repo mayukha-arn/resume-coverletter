@@ -50,25 +50,31 @@ cp .env.local.example .env.local
 
 Then add your LLM provider key. Choose ONE:
 
-**Option A: Groq (RECOMMENDED - Fastest)**
+**Option A: Anthropic Claude (Most Capable)**
+```
+NEXT_PUBLIC_LLM_PROVIDER=claude
+NEXT_PUBLIC_ANTHROPIC_API_KEY=sk-ant-... # Get from https://console.anthropic.com
+```
+
+**Option B: Groq (FREE - Fastest)**
 ```
 NEXT_PUBLIC_LLM_PROVIDER=groq
 NEXT_PUBLIC_GROQ_API_KEY=gsk_... # Get from https://console.groq.com
 ```
 
-**Option B: Google Gemini**
+**Option C: Google Gemini (FREE)**
 ```
 NEXT_PUBLIC_LLM_PROVIDER=gemini
 NEXT_PUBLIC_GEMINI_API_KEY=AIzaSy_... # Get from https://makersuite.google.com/app/apikey
 ```
 
-**Option C: Hugging Face**
+**Option D: Hugging Face (FREE)**
 ```
 NEXT_PUBLIC_LLM_PROVIDER=huggingface
 NEXT_PUBLIC_HF_API_KEY=hf_... # Get from https://huggingface.co/settings/tokens
 ```
 
-All providers are **completely free** for personal use! See `LLM_PROVIDERS.md` for detailed comparison.
+Groq, Gemini, and Hugging Face are **completely free** for personal use! Claude requires a paid API key. See `LLM_PROVIDERS.md` for detailed comparison.
 
 **Important**: These are marked as `NEXT_PUBLIC_*` because they need to be accessible from the browser. In a production environment, you'd want to use a backend service to protect API keys. For this internal tool, it's acceptable.
 
