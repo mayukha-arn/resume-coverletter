@@ -7,7 +7,7 @@ import { OutputPanel } from '@/components/OutputPanel';
 import { useAppStore } from '@/lib/store';
 
 export default function Home() {
-  const { jobDescription, additionalContext, outputType, setIsGenerating, setGeneratedContent, setError } = useAppStore();
+  const { jobDescription, additionalContext, outputType, error, setIsGenerating, setGeneratedContent, setError } = useAppStore();
   const [isLoading, setIsLoading] = useState(false);
 
   const handleGenerate = async () => {
@@ -51,9 +51,9 @@ export default function Home() {
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-6 py-8">
         {/* Error Message */}
-        {useAppStore((state) => state.error) && (
+        {error && (
           <div className="mb-6 p-4 bg-red-500/10 border border-red-500/30 rounded-lg text-red-400 text-sm">
-            {useAppStore((state) => state.error)}
+            {error}
           </div>
         )}
 
